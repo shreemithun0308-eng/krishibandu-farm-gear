@@ -24,7 +24,7 @@ describe("browse filtering", () => {
   });
   it("filters by location", () => {
     const r = sortAndFilter(SAMPLE_LISTINGS, { q: "mandya", category: "All", sort: "rel", onlyAvailable: false });
-    expect(r.map((l) => l.id)).toEqual(["kb-3"]);
+    expect(r.map((l) => l.id)).toEqual(["kb-3", "kb-13"]);
   });
 });
 
