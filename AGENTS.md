@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Build owner WhatsApp URLs through the shared phone-validation helper; invalid or missing numbers must never create outbound contact links.
-- The demo owner page uses the shared local store and only decides requests for user-added equipment; missing legacy booking status means pending, preserving existing saved requests.
+- Offline demo owner accounts hash passwords with Web Crypto PBKDF2 in localStorage; equipment listings carry `ownerId`, and owner views/actions strictly isolate listings and booking decisions to the signed-in owner while preserving missing legacy booking status as pending.

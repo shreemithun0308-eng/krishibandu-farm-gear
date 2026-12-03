@@ -46,6 +46,7 @@ export type Listing = {
   description: string;
   descriptionKn: string;
   userAdded?: boolean;
+  ownerId?: string;
   phone?: string;
 };
 

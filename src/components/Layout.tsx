@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Info, Menu, Tractor, X, Mail, Phone } from "lucide-react";
+import { Info, LogOut, Menu, Tractor, User, X, Mail, Phone } from "lucide-react";
+import { toast } from "sonner";
 import { useLang } from "@/lib/i18n";
 import { useStore } from "@/lib/store";
+import { ownerRequests } from "@/lib/owner-bookings";
 
 export function DemoBanner() {
   const { t } = useLang();
@@ -45,14 +47,17 @@ export function LangToggle() {
 
 export function Header() {
   const { t } = useLang();
-  const { bookings } = useStore();
+  const { bookings, currentOwner, ownerEquipment, logoutOwner } = useStore();
   const [open, setOpen] = useState(false);
+  const pendingCount = currentOwner
+    ? ownerRequests(bookings, ownerEquipment).filter((b) => !b.status || b.status === "pending").length
+    : 0;
   const links = [
     { to: "/", label: t("navHome") },
     { to: "/browse", label: t("navBrowse") },
     { to: "/bookings", label: t("navBookings"), count: bookings.length },
     { to: "/list-equipment", label: t("navList") },
-    { to: "/owner", label: t("navOwner") },
+    { to: "/owner", label: t("navOwner"), count: pendingCount },
   ] as const;
   return (
     <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
@@ -80,6 +85,23 @@ export function Header() {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          {currentOwner && (
+            <div className="hidden items-center gap-1.5 sm:flex">
+              <Link to="/owner" className="inline-flex items-center gap-1.5 rounded-full border bg-secondary px-3 py-1.5 text-xs font-semibold text-secondary-foreground hover:bg-secondary/80">
+                <User className="h-3.5 w-3.5" aria-hidden />
+                <span className="max-w-[110px] truncate">{currentOwner.name}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => { logoutOwner(); toast(t("signedOutMsg")); }}
+                aria-label={t("signOut")}
+                title={t("signOut")}
+                className="grid h-8 w-8 place-items-center rounded-full border text-muted-foreground transition hover:bg-muted hover:text-foreground"
+              >
+                <LogOut className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
           <LangToggle />
           <button
             className="grid h-10 w-10 place-items-center rounded-full border md:hidden"
@@ -107,6 +129,20 @@ export function Header() {
                 {"count" in l && l.count > 0 && <span className="ml-2 rounded-full bg-accent px-1.5 text-xs text-accent-foreground">{l.count}</span>}
               </Link>
             ))}
+            {currentOwner && (
+              <div className="mt-2 flex items-center justify-between border-t pt-3">
+                <span className="flex items-center gap-2 text-sm font-medium text-foreground">
+                  <User className="h-4 w-4 text-primary" />{currentOwner.name}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => { logoutOwner(); setOpen(false); toast(t("signedOutMsg")); }}
+                  className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground"
+                >
+                  <LogOut className="h-4 w-4" />{t("signOut")}
+                </button>
+              </div>
+            )}
           </div>
         </nav>
       )}

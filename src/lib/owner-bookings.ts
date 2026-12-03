@@ -3,6 +3,11 @@ import type { Listing } from "./data";
 
 export type BookingStatus = "pending" | "confirmed" | "declined";
 
+export function ownerListings(listings: Listing[], ownerId: string | null) {
+  if (!ownerId) return [];
+  return listings.filter((l) => l.ownerId === ownerId);
+}
+
 export function ownerRequests(bookings: Booking[], equipment: Listing[]) {
   const owned = new Set(equipment.map((l) => l.id));
   return bookings.filter((b) => owned.has(b.listingId));

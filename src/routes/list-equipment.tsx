@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
-import { CheckCircle2, Trash2 } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Lock, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { CATEGORIES, CATEGORY_IMAGE, inr, type Category } from "@/lib/data";
 import { useLang, type TKey } from "@/lib/i18n";
@@ -26,31 +26,60 @@ const empty: ListingForm = { name: "", category: "", price: "", location: "", ph
 
 function ListEquipment() {
   const { t } = useLang();
-  const { addListing, userListings, removeListing } = useStore();
+  const { currentOwner, addListing, ownerEquipment, removeListing } = useStore();
   const [f, setF] = useState(empty);
   const [errors, setErrors] = useState<Partial<Record<keyof ListingForm, TKey>>>({});
   const [done, setDone] = useState(false);
   const set = (k: keyof ListingForm, v: string) => setF((p) => ({ ...p, [k]: v }));
 
+  useEffect(() => {
+    if (!currentOwner) return;
+    setF((p) => ({
+      ...p,
+      location: p.location || currentOwner.village,
+      phone: p.phone || currentOwner.phone,
+    }));
+  }, [currentOwner]);
+
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!currentOwner) return;
     const errs = validateListing(f);
     setErrors(errs);
     if (Object.keys(errs).length) return;
     const cat = f.category as Category;
     const name = f.name.trim().slice(0, 60);
     addListing({
-      id: `user-${Date.now()}`, name, nameKn: name, category: cat, owner: "You (demo)",
+      id: `user-${Date.now()}`, name, nameKn: name, category: cat, owner: currentOwner.name, ownerId: currentOwner.id,
       area: f.location.trim().slice(0, 60), pricePerHour: null, pricePerDay: Math.round(Number(f.price)),
       available: true, image: CATEGORY_IMAGE[cat], power: "—", operator: false,
       description: "Listed by you in this demo.", descriptionKn: "ಈ ಡೆಮೊದಲ್ಲಿ ನೀವು ಸೇರಿಸಿದ ಯಂತ್ರ.", userAdded: true, phone: f.phone.trim(),
     });
     toast.success(t("listed"));
-    setF(empty);
+    setF({ ...empty, location: currentOwner.village, phone: currentOwner.phone });
     setDone(true);
   };
 
   const Err = ({ k }: { k: keyof ListingForm }) => errors[k] ? <p role="alert" className="mt-1 text-sm text-destructive">{t(errors[k]!)}</p> : null;
+
+  if (!currentOwner) {
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-10">
+        <div className="flex items-center gap-3">
+          <h1 className="text-3xl font-semibold sm:text-4xl">{t("listTitle")}</h1>
+          <DemoBadge />
+        </div>
+        <div className="mt-8 rounded-3xl border bg-card p-8 text-center shadow-card">
+          <Lock className="mx-auto h-10 w-10 text-primary" aria-hidden />
+          <h2 className="mt-4 text-xl font-semibold">{t("signInToList")}</h2>
+          <p className="mx-auto mt-2 max-w-md text-muted-foreground">{t("signInToListSub")}</p>
+          <Link to="/owner" className="mt-6 inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground transition hover:bg-primary-deep">
+            {t("goToOwnerLogin")}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
@@ -102,11 +131,11 @@ function ListEquipment() {
         <button type="submit" className="rounded-full bg-primary py-3 font-semibold text-primary-foreground transition hover:bg-primary-deep sm:col-span-2">{t("submitListing")}</button>
       </form>
 
-      {userListings.length > 0 && (
+      {ownerEquipment.length > 0 && (
         <section className="mt-10">
           <h2 className="text-xl font-semibold">{t("yourListings")}</h2>
           <ul className="mt-4 divide-y rounded-2xl border bg-card">
-            {userListings.map((l) => (
+            {ownerEquipment.map((l) => (
               <li key={l.id} className="flex items-center gap-3 p-3">
                 <img src={l.image} alt="" className="h-14 w-14 rounded-xl object-cover" />
                 <div className="flex-1">
