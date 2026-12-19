@@ -26,6 +26,44 @@ describe("browse filtering", () => {
     const r = sortAndFilter(SAMPLE_LISTINGS, { q: "mandya", category: "All", sort: "rel", onlyAvailable: false });
     expect(r.map((l) => l.id)).toEqual(["kb-3", "kb-13"]);
   });
+  it("searches the new equipment by its Kannada name", () => {
+    const r = sortAndFilter(SAMPLE_LISTINGS, { q: "ಡಿಸ್ಕ್ ಹ್ಯಾರೋ", category: "All", sort: "rel", onlyAvailable: false });
+    expect(r.map((l) => l.id)).toEqual(["kb-22"]);
+  });
+});
+
+describe("plantation-to-harvest equipment", () => {
+  const additions = SAMPLE_LISTINGS.filter((listing) => Number(listing.id.replace("kb-", "")) >= 22);
+
+  it("includes all nine requested machines with Kannada names and dedicated photos", () => {
+    expect(additions.map((listing) => listing.name)).toEqual([
+      "Tractor Disc Harrow (16 Disc)",
+      "Heavy Subsoiler (Deep Ripper)",
+      "Tractor Ridger & Furrower (3-Row)",
+      "Fertilizer & Seed Broadcaster",
+      "Sprinkler Irrigation Set & Pipes",
+      "Backpack / Side-Pack Brush Cutter",
+      "Motorized Chaff Cutter",
+      "Tractor Round Hay Baler",
+      "Motorized Winnowing Fan & Cleaner",
+    ]);
+    expect(additions.every((listing) => listing.nameKn.length > 0 && listing.image.length > 0)).toBe(true);
+    expect(new Set(additions.map((listing) => listing.image)).size).toBe(9);
+  });
+
+  it("retains the demo rental prices from the agreed Karnataka examples", () => {
+    expect(additions.map(({ pricePerHour, pricePerDay }) => [pricePerHour, pricePerDay])).toEqual([
+      [550, 3800],
+      [650, 4500],
+      [400, 2800],
+      [350, 2000],
+      [null, 600],
+      [150, 900],
+      [null, 400],
+      [1800, 12000],
+      [null, 350],
+    ]);
+  });
 });
 
 import { whatsappLink } from "@/lib/validation";

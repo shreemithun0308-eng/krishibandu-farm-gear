@@ -14,6 +14,15 @@ import weeder from "@/assets/weeder.jpg";
 import reaper from "@/assets/reaper.jpg";
 import thresher from "@/assets/thresher.jpg";
 import sheller from "@/assets/sheller.jpg";
+import discHarrow from "@/assets/disc-harrow.jpg";
+import subsoiler from "@/assets/subsoiler.jpg";
+import ridger from "@/assets/ridger.jpg";
+import fertilizerSpreader from "@/assets/fertilizer-spreader.jpg";
+import sprinkler from "@/assets/sprinkler.jpg";
+import brushCutter from "@/assets/brush-cutter.jpg";
+import chaffCutter from "@/assets/chaff-cutter.jpg";
+import hayBaler from "@/assets/hay-baler.jpg";
+import winnowingFan from "@/assets/winnowing-fan.jpg";
 
 export const CATEGORIES = ["Tractors", "Tilling", "Sowing", "Irrigation", "Sprayers", "Harvesting", "Post-harvest", "Transport", "Other"] as const;
 export type Category = (typeof CATEGORIES)[number];
@@ -78,6 +87,16 @@ export const SAMPLE_LISTINGS: Listing[] = [
   // — Stage 6: Post-harvest —
   { id: "kb-20", name: "Multi-Crop Thresher", nameKn: "ಬಹು-ಬೆಳೆ ಥ್ರೆಷರ್", category: "Post-harvest", owner: "Irayya M", area: "Davanagere", pricePerHour: 700, pricePerDay: 5000, available: true, image: thresher, power: "Tractor PTO driven", operator: true, description: "Thresher for paddy, maize, wheat and pulses. Separates grain from straw quickly.", descriptionKn: "ಭತ್ತ, ಮೆಕ್ಕೆಜೋಳ, ಗೋಧಿ, ಬೇಳೆಕಾಳಿಗೆ ಥ್ರೆಷರ್. ಕಾಳನ್ನು ಬೇಗ ಬೇರ್ಪಡಿಸುತ್ತದೆ." },
   { id: "kb-21", name: "Maize Sheller (Electric)", nameKn: "ಮೆಕ್ಕೆಜೋಳ ಕಾಳು ಕಳೆಯುವ ಯಂತ್ರ", category: "Post-harvest", owner: "Gangadhar S", area: "Haveri", pricePerHour: null, pricePerDay: 2500, available: true, image: sheller, power: "2 HP electric", operator: false, description: "Electric maize sheller removes grain from cobs. Shells about 500 kg per hour.", descriptionKn: "ಮೆಕ್ಕೆಜೋಳ ಕಬ್ಬಿನಿಂದ ಕಾಳು ಕಳೆಯುವ ಎಲೆಕ್ಟ್ರಿಕ್ ಯಂತ್ರ. ಗಂಟೆಗೆ ಸುಮಾರು 500 ಕೆಜಿ." },
+  // — Additional plantation-to-harvest equipment —
+  { id: "kb-22", name: "Tractor Disc Harrow (16 Disc)", nameKn: "ಡಿಸ್ಕ್ ಹ್ಯಾರೋ (16 ತಟ್ಟೆ)", category: "Tilling", owner: "Basavaraj B", area: "Vijayapura", pricePerHour: 550, pricePerDay: 3800, available: true, image: discHarrow, power: "16 discs, 45+ HP tractor", operator: true, description: "Breaks tough soil clods and mixes crop residue into the field. Tractor and operator included.", descriptionKn: "ದಪ್ಪ ಮಣ್ಣಿನ ಹೆಂಟೆಗಳನ್ನು ಪುಡಿ ಮಾಡಿ, ಬೆಳೆ ಅವಶೇಷಗಳನ್ನು ಮಣ್ಣಿನಲ್ಲಿ ಬೆರೆಸಲು. ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಚಾಲಕ ಸಹಿತ." },
+  { id: "kb-23", name: "Heavy Subsoiler (Deep Ripper)", nameKn: "ಸಬ್‌ಸಾಯ್ಲರ್ (ಆಳದ ನೇಗಿಲ)", category: "Tilling", owner: "Suresh Patil", area: "Kalaburagi", pricePerHour: 650, pricePerDay: 4500, available: true, image: subsoiler, power: "1–2 shanks, 50+ HP tractor", operator: true, description: "Breaks a compacted hardpan up to about 2 feet deep. Tractor and operator included.", descriptionKn: "ಸುಮಾರು 2 ಅಡಿ ಆಳದ ಗಟ್ಟಿ ಮಣ್ಣಿನ ಪದರವನ್ನು ಒಡೆಯಲು. ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಚಾಲಕ ಸಹಿತ." },
+  { id: "kb-24", name: "Tractor Ridger & Furrower (3-Row)", nameKn: "ರಿಡ್ಜರ್ (ಬದು-ಸಾಲು ಮಾಡುವ ಯಂತ್ರ)", category: "Tilling", owner: "Mallappa H", area: "Belagavi", pricePerHour: 400, pricePerDay: 2800, available: true, image: ridger, power: "3 adjustable tynes and wings", operator: true, description: "Forms raised beds and furrows for sugarcane, potato, cotton and vegetables. Tractor and operator included.", descriptionKn: "ಕಬ್ಬು, ಆಲೂಗಡ್ಡೆ, ಹತ್ತಿ ಮತ್ತು ತರಕಾರಿಗಳಿಗೆ ಎತ್ತರದ ಬದು ಹಾಗೂ ಸಾಲುಗಳನ್ನು ರೂಪಿಸಲು. ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಚಾಲಕ ಸಹಿತ." },
+  { id: "kb-25", name: "Fertilizer & Seed Broadcaster", nameKn: "ರಸಗೊಬ್ಬರ ಎರಚುವ ಯಂತ್ರ", category: "Sowing", owner: "Chandru N", area: "Davanagere", pricePerHour: 350, pricePerDay: 2000, available: true, image: fertilizerSpreader, power: "PTO, 350 kg hopper", operator: true, description: "PTO-driven broadcaster spreads fertilizer or seed evenly across a field. Tractor and operator included.", descriptionKn: "PTO ಚಾಲಿತ ಯಂತ್ರದಿಂದ ಹೊಲದಲ್ಲಿ ರಸಗೊಬ್ಬರ ಮತ್ತು ಬೀಜವನ್ನು ಸಮವಾಗಿ ಎರಚಲು. ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಚಾಲಕ ಸಹಿತ." },
+  { id: "kb-26", name: "Sprinkler Irrigation Set & Pipes", nameKn: "ಸ್ಪ್ರಿಂಕ್ಲರ್ ನೀರಾವರಿ ಸೆಟ್", category: "Irrigation", owner: "Ramesh K", area: "Gadag", pricePerHour: null, pricePerDay: 600, available: true, image: sprinkler, power: "30 HDPE pipes, 5 brass nozzles", operator: false, description: "Portable clamp-pipe sprinkler set for groundnut, pulses and vegetable plots. Equipment only.", descriptionKn: "ಕಡಲೆ, ಶೇಂಗಾ ಮತ್ತು ತರಕಾರಿಗಳಿಗೆ ಬಳಕೆಯಾಗುವ ಕ್ಲಾಂಪ್ ಪೈಪ್ ಹಾಗೂ ನೀರಿನ ನಾಜಲ್ ಸೆಟ್. ಯಂತ್ರ ಮಾತ್ರ." },
+  { id: "kb-27", name: "Backpack / Side-Pack Brush Cutter", nameKn: "ಬ್ರಷ್ ಕಟ್ಟರ್ (ಹುಲ್ಲು ಕತ್ತರಿಸುವ ಯಂತ್ರ)", category: "Other", owner: "Shankar P", area: "Udupi", pricePerHour: 150, pricePerDay: 900, available: true, image: brushCutter, power: "43 cc, 2-stroke petrol", operator: false, description: "Cuts grass and weeds along orchards, field bunds and around crop stems. Equipment only.", descriptionKn: "ತೋಟ, ಹೊಲದ ಬದು ಮತ್ತು ಬೆಳೆ ಕಾಂಡಗಳ ಸುತ್ತಲಿನ ಹುಲ್ಲು ಹಾಗೂ ಕಳೆ ಕತ್ತರಿಸಲು. ಯಂತ್ರ ಮಾತ್ರ." },
+  { id: "kb-28", name: "Motorized Chaff Cutter", nameKn: "ಮೇವು ಕತ್ತರಿಸುವ ಯಂತ್ರ (ಚಾಫ್ ಕಟ್ಟರ್)", category: "Post-harvest", owner: "Raju Gowda", area: "Mandya", pricePerHour: null, pricePerDay: 400, available: true, image: chaffCutter, power: "3 HP electric motor or petrol engine", operator: false, description: "Cuts fresh or dry fodder into small pieces for livestock. Equipment only.", descriptionKn: "ಜಾನುವಾರುಗಳಿಗೆ ಹಸಿ ಅಥವಾ ಒಣ ಮೇವನ್ನು ಸಣ್ಣ ತುಂಡುಗಳಾಗಿ ಕತ್ತರಿಸಲು. ಯಂತ್ರ ಮಾತ್ರ." },
+  { id: "kb-29", name: "Tractor Round Hay Baler", nameKn: "ಹುಲ್ಲು ಕಟ್ಟು ಮಾಡುವ ಯಂತ್ರ (ಹೇ ಬೇಲರ್)", category: "Post-harvest", owner: "Basavaraj K", area: "Koppal", pricePerHour: 1800, pricePerDay: 12000, available: true, image: hayBaler, power: "PTO driven, compact round bales", operator: true, description: "Bales paddy straw and sugarcane residue into compact round bundles. Tractor and operator included.", descriptionKn: "ಭತ್ತದ ಒಣ ಹುಲ್ಲು ಮತ್ತು ಕಬ್ಬಿನ ತ್ಯಾಜ್ಯವನ್ನು ಗಟ್ಟಿ ಸುತ್ತಿನ ಕಟ್ಟುಗಳನ್ನಾಗಿ ಮಾಡುತ್ತದೆ. ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಚಾಲಕ ಸಹಿತ." },
+  { id: "kb-30", name: "Motorized Winnowing Fan & Cleaner", nameKn: "ಕಾಳು ತೂರುವ ಫ್ಯಾನ್ (ಕ್ಲೀನರ್)", category: "Post-harvest", owner: "Anil R", area: "Kolar", pricePerHour: null, pricePerDay: 350, available: true, image: winnowingFan, power: "1 HP single-phase motor", operator: false, description: "Separates grain from chaff after threshing ragi, paddy and millets. Equipment only.", descriptionKn: "ರಾಗಿ, ಭತ್ತ ಮತ್ತು ಸಿರಿಧಾನ್ಯಗಳ ಕಣದಲ್ಲಿ ಕಾಳು ಹಾಗೂ ಹೊಟ್ಟನ್ನು ಬೇರ್ಪಡಿಸಲು. ಯಂತ್ರ ಮಾತ್ರ." },
 ];
 
 export function sortAndFilter(
